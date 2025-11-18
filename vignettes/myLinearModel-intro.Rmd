@@ -1,0 +1,84 @@
+---
+title: "Introduction to myLinearModel"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{myLinearModel Introduction}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+# Introduction
+
+The **myLinearModel** package provides a clean and minimal implementation of
+ordinary least squares (OLS) linear regression:
+
+\[
+\hat\beta = (X^T X)^{-1} X^T y.
+\]
+
+This vignette demonstrates:
+
+- How to use `my_lm()`
+- Correctness compared with base R's `lm()`
+- Benchmarking the performance using `bench::mark(check = FALSE)`
+
+---
+
+# Load Packages
+
+```{r, message=FALSE}
+library(myLinearModel)
+library(bench)
+set.seed(1)
+```
+
+---
+
+# Generate Data
+
+```{r}
+X <- matrix(rnorm(200 * 3), 200, 3)
+beta_true <- c(1, 2, -1)
+y <- X %*% beta_true + rnorm(200, sd = 0.5)
+```
+
+---
+
+# Fit Model Using `my_lm()`
+
+```{r}
+fit <- my_lm(X, y)
+fit
+```
+
+---
+
+# Correctness Comparison
+
+```{r}
+fit_lm <- lm(y ~ X)
+coef_lm <- coef(fit_lm)[-1]  # remove intercept
+coef_my <- as.numeric(fit$beta)
+
+all.equal(coef_my, coef_lm)
+```
+
+---
+
+# Benchmarking (Safe)
+
+```{r}
+bench::mark(
+  my_lm = my_lm(X, y)$beta,
+  lm = coef(lm(y ~ X))[-1],
+  check = FALSE
+)
+```
+
+---
+
+# Session Info
+
+```{r}
+sessionInfo()
+```
