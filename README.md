@@ -1,4 +1,9 @@
 
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/Laprassama/myLinearModel/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Laprassama/myLinearModel/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
 # myLinearModel
 
 `myLinearModel` is a lightweight R package providing a simple and
